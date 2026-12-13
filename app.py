@@ -4,7 +4,7 @@ import numpy as np
 import plotly.express as px
 import io
 
-# Настройка страницы (должна быть первой командой Streamlit)
+# Настройка страницы
 st.set_page_config(
     page_title="Анализ угольных компаний",
     layout="wide",
@@ -17,8 +17,8 @@ st.set_page_config(
 # ==========================================
 @st.cache_data
 def load_and_process_data(file_bytes):
-    # Читаем данные из байтов (это надежнее для кэша)
-    df = pd.read_excel(io.BytesIO(file_bytes), sheet_name=1, header=0)
+
+    df = pd.read_excel(io.BytesIO(file_bytes), sheet_name=0, header=0)
 
     # Переименование колонок
     df = df.rename(
@@ -103,7 +103,7 @@ st.markdown(
     "Программа анализирует данные компаний за 2018–2023 годы и делит их на 4 класса по «стрессоустойчивости»."
 )
 
-st.sidebar.header("1. Параметры анализа")
+st.sidebar.header("Параметры анализа")
 uploaded_file = st.sidebar.file_uploader("Загрузите файл Excel", type=["xlsx"])
 
 if uploaded_file is not None:
@@ -188,12 +188,7 @@ if uploaded_file is not None:
                 fig.add_hline(y=0, line_dash="dash", line_color="gray")
                 fig.add_vline(x=0, line_dash="dash", line_color="gray")
 
-            elif chart_type == "Столбцы":
-                fig = px.bar(
-                    df_grouped, x='Класс', y=['B_res', 'B_rec'], barmode='group',
-                    labels={'value': 'Значение', 'variable': 'Показатель'},
-                    color_discrete_sequence=['#1f77b4', '#ff7f0e']
-                )
+
 
             elif chart_type == "Линия":
                 fig = px.line(
