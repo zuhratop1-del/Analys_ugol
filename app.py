@@ -38,7 +38,15 @@ def load_and_process_data(file_bytes):
 
     # Удаляем пустые строки
     df = df.dropna(subset=['Компания']).copy()
-
+    
+    text_cols = ['ФО', 'Специализация', 'Вид добычи']
+    for col in text_cols:
+        # Переводим в строку, убираем пробелы по краям и заменяем двойные пробелы на одинарные
+        df[col] = df[col].astype(str).str.strip()
+        df[col] = df[col].str.replace(r'\s+', ' ', regex=True)
+        # Если после очистки осталась строка "nan" (пустая ячейка), меняем её на пустоту
+        df[col] = df[col].replace(['nan', 'None', ''], np.nan)
+        
     # Обработка нулей и пустых ячеек
     for col in ['2018', '2020', '2021', '2023']:
         df[col] = pd.to_numeric(df[col], errors='coerce')
