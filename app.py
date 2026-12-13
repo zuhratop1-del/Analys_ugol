@@ -165,7 +165,7 @@ if uploaded_file is not None:
         if not df_filtered.empty:
             chart_type = st.radio(
                 "Тип графика:",
-                ["Точечный (Квадранты)", "Столбцы", "Линия", "Круговая"],
+                ["Точечный (Квадранты)", "Линия", "Круговая"],
                 horizontal=True
             )
 
